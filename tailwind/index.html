@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>TheMealDB – Tailwind App</title>
+
+    <!-- TAILWIND -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- NAVBAR FLOTANTE -->
+    <nav class="sticky top-0 bg-white shadow-md z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+
+            <!-- Título -->
+            <h1 class="text-2xl font-bold">Catálogo de Recetas</h1>
+
+            <div class="flex items-center space-x-4">
+
+                <!-- Filtro -->
+                <div class="flex items-center space-x-2">
+                    <label class="font-medium">Categoría:</label>
+                    <select id="filtroCategoria"
+                        class="border rounded px-3 py-2 bg-white focus:ring focus:ring-blue-300">
+                        <option value="all">Todas</option>
+                    </select>
+                </div>
+
+                <!-- Botón agregar -->
+                <button id="btnAgregar"
+                    class="bg-blue-600 text-white font-semibold px-4 py-2 rounded hover:bg-blue-700 transition"
+                    onclick="openAgregarModal()">
+                    + Agregar Receta
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENEDOR -->
+    <div class="max-w-6xl mx-auto px-4 py-6">
+
+        <!-- Grid de recetas -->
+        <div id="contenedor" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+
+        <hr class="my-10">
+
+        <p class="text-gray-500 text-sm text-center">
+            Modulo de consumo de API para el proyecto final.
+        </p>
+
+    </div>
+
+    <!-- MODAL PARA AGREGAR RECETA -->
+    <div id="modalAgregar" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg w-full max-w-md shadow-lg p-6">
+
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold">Agregar Nueva Receta</h2>
+                <button onclick="closeAgregarModal()" class="text-gray-500 hover:text-black">✕</button>
+            </div>
+
+            <form id="formSugerencia" class="space-y-4">
+
+                <div>
+                    <label class="block font-medium">Nombre de la receta</label>
+                    <input id="nombreReceta" class="border rounded w-full px-3 py-2" required>
+                </div>
+
+                <div>
+                    <label class="block font-medium">Descripción</label>
+                    <textarea id="descReceta" class="border rounded w-full px-3 py-2" required></textarea>
+                </div>
+
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="closeAgregarModal()"
+                        class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                        Guardar
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL JSON -->
+    <div id="modalSQL" class="hidden fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg w-full max-w-2xl shadow-lg p-6">
+
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-semibold">Receta agregada al menú local</h2>
+                <button onclick="closeSQLModal()" class="text-gray-500 hover:text-black">✕</button>
+            </div>
+
+            <p class="text-gray-700 mb-3">Se ha simulado el envío a una base de datos.</p>
+
+            <pre id="jsonSeleccionado" class="bg-gray-100 border rounded p-4 max-h-72 overflow-auto text-sm"></pre>
+            <br>
+            <div class="flex justify-end">
+                <button onclick="closeSQLModal()" class="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
